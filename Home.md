@@ -13,11 +13,199 @@ Equipe formada para a resolucao do hands on da disciplina de Desenvolvimento de 
 ## Relatório das Atividades
 Nesta secao ficaram alocadas as informacoes das tarefas realizadas por esta equipe
 
-Atividade 1.1 - Donwload do Projeto: Todos os membros desta equipe tiveram exito no clone do projeto.
+### Atividade 1.1 - Donwload do Projeto: Todos os membros desta equipe tiveram exito no clone do projeto.
 
-Atividade 2.1 - LoginScreen composable: Nesta atividade foi criada a interface de login do projeto, como ilustrado na image 01 abaixo.
+* Clone o repositorio (https://github.com/mateusPreste/DevTITANS-Hands-On-Android)
+* Instale a ultima versão do Android Studio rodando o script install_android_studio.sh
+* Rode o Android Studio usando o script run_android_studio.sh
+* Abra a versão inicial do PlainText para o desenvolvimento
+* Abra o JetCaster para Referência
+
+### Atividade 2.1 - LoginScreen composable: Nesta atividade foi criada a interface de login do projeto, como ilustrado na Figura 01 abaixo.
 
 <img width="272" height="607" alt="previewLogin" src="https://github.com/user-attachments/assets/6f7aeffe-a491-4eba-8e6b-ea3d3afd4c2e" />
 <img width="272" height="607" alt="Screenshot_20250914_124457" src="https://github.com/user-attachments/assets/237c820f-e5f3-4043-92a3-0c6f9ac4580b" />
 
+Figura 01 - Print do preview a esquerda e executando no emulador a direita.
+
+Dentro do arquivo `login.kt`: Criado um Scaffold para formar a tela utilzando a função TopBarComponent já implementada no arquivo.
+
+```c
+Scaffold(
+        topBar = {
+            TopBarComponent(
+                navigateToSettings = { navigateToSettings()},
+                navigateToSensores = {}
+            )
+        },
+        containerColor = Color(0xFF3B1E0E) // marrom escuro de fundo
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .padding(innerPadding)
+                .padding(1.dp)
+                .fillMaxWidth(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            // Cabeçalho verde
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFFA0C539)),
+                verticalAlignment = Alignment.CenterVertically, // centraliza verticalmente
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                    contentDescription = "Logo",
+                    modifier = Modifier
+                        .width(80.dp)
+                        .height(120.dp)
+                )
+
+                Spacer(modifier = Modifier.width(12.dp)) // espaço entre imagem e texto
+
+                Text(
+                    text = "\"The most\nsecure password\nmanager\"\nBob and Alice",
+                    color = Color.White,
+                    fontSize = 16.sp
+                )
+            }
+            Spacer(modifier = Modifier.height(50.dp))
+
+            Text(
+                text = "Digite suas credenciais para continuar",
+                fontSize = 16.sp,
+                color = Color.White,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            // Login
+            Row (
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Login:",
+                    fontSize = 18.sp,
+                    color = Color.White,
+                    modifier = Modifier.width(80.dp)
+                )
+                OutlinedTextField(
+                    value = uiState.login,
+                    onValueChange = { viewModel.onLoginChanged(it) },
+                    modifier = Modifier.width(270.dp),
+                    singleLine = true,
+                    textStyle = TextStyle(
+                        color = Color.White,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Normal
+                    ),
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = Color(0xFFD2B48C),
+                        unfocusedBorderColor = Color.White.copy(alpha = 0.5f),
+                        cursorColor = Color.White
+                    )
+                )
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Senha
+
+            Row (
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Senha:",
+                    fontSize = 18.sp,
+                    color = Color.White,
+                    modifier = Modifier.width(80.dp)
+                )
+                OutlinedTextField(
+                    value = uiState.password,
+                    onValueChange = { viewModel.onPasswordChanged(it)},
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.width(270.dp),
+                    singleLine = true,
+                    textStyle = TextStyle(
+                        color = Color.White,
+                        fontSize = 16.sp
+                    ),
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = Color(0xFFD2B48C),
+                        unfocusedBorderColor = Color.White.copy(alpha = 0.5f),
+                        cursorColor = Color.White
+                    )
+                )
+            }
+
+            Spacer(modifier = Modifier.height(15.dp))
+
+            // CheckBox
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Checkbox(
+                    checked = uiState.checked,
+                    onCheckedChange = {viewModel.onCheckedChanged(it)},
+                )
+                Text(
+                    text = "Salvar as informações de login",
+                    fontSize = 16.sp,
+                    color = Color.White
+                )
+
+            }
+
+            // Botao
+            Button (
+                onClick = {
+                    if (uiState.login.isNotBlank() && uiState.password.isNotBlank()) {
+                        // navega para lista
+                        navigateToList()
+                    }else {
+                        Toast.makeText(
+                            context,
+                            "Preencha todos os campos",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                },
+                modifier = Modifier.padding(16.dp),
+                shape = RoundedCornerShape(8.dp),
+                border = BorderStroke(2.dp, Color(0xFF8B4513)),
+                colors = ButtonDefaults.buttonColors(
+                    contentColor = Color(0xFFD2B48C),
+                    containerColor = Color.White
+                ),
+                enabled = true
+            ){
+                Text("Enviar")
+            }
+
+        }
+    }
+}
+
+```
+
+O código abaixo se refere ao @preview criado para auxiliar na implementação da tela.
+
+```c
+@Preview(showBackground = true)
+@Composable
+fun PreviewLoginScreen() {
+    Login_screen(
+        navigateToSettings = {},
+        navigateToList = {},
+    )
+}
+
+```
+
+ATIVIDADE 2.2 - LoginScreen composable: Nesta atividade foi criada a interface de login do projeto, como ilustrado na Figura 01 abaixo.
 
