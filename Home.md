@@ -15,7 +15,9 @@ Nesta secao ficaram alocadas as informacoes das tarefas realizadas por esta equi
 
 Atividade 1.1 - Donwload do Projeto: Todos os membros desta equipe tiveram exito no clone do projeto.
 
-Atividade 1.2 - LoginScreen composable: Nesta atividade foi criada a interface de login do projeto, como ilustrado na image 01 abaixo.
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6c38474a-f3c0-4dde-b269-d6ffa11f0b6e" />
+Atividade 2.1 - LoginScreen composable: Nesta atividade foi criada a interface de login do projeto, como ilustrado na image 01 abaixo.
 
-Atividade 1
+<img width="272" height="607" alt="previewLogin" src="https://github.com/user-attachments/assets/6f7aeffe-a491-4eba-8e6b-ea3d3afd4c2e" />
+<img width="272" height="607" alt="Screenshot_20250914_124457" src="https://github.com/user-attachments/assets/237c820f-e5f3-4043-92a3-0c6f9ac4580b" />
+
+
