@@ -251,3 +251,92 @@ class LoginViewModel @Inject constructor() : ViewModel() {
 }
 
 ```
+### Atividade 3.1 - Preferencias ViewModel
+Nesta atividade foi desenvolvido o viewModel cujo seu objetivo é salvar os estados da interface Preferences
+<img width="473" height="725" alt="image" src="https://github.com/user-attachments/assets/bcf1e908-4d71-40cd-9008-06867ac38aec" />
+
+Requisitos Concluídos:
+ * ✔️ data class que representa o estado da view e todos seus estados para as entradas de texto e botões
+ * ✔️ funções na viewModel que alteram os estados
+ * ✔️ Esse viewModel deve salvar os valores atuais de senha e altera-los
+
+Código do ViewModelPreferences:
+`package com.example.plaintext.ui.viewmodel
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+
+data class PreferencesState(
+    var login: String,
+    var password: String,
+    var preencher: Boolean
+)
+
+@HiltViewModel
+class PreferencesViewModel @Inject constructor(
+    handle: SavedStateHandle,
+) : ViewModel() {
+    var preferencesState by mutableStateOf(PreferencesState(login = "devtitans", password = "123", preencher = true))
+        private set
+
+    fun updateLogin(login: String) {
+        preferencesState = preferencesState.copy(login = login)
+    }
+
+    fun updatePassword(password: String) {
+        preferencesState = preferencesState.copy(password = password)
+    }
+
+    fun updatePreencher(preencher: Boolean) {
+        preferencesState = preferencesState.copy(preencher = preencher)
+    }
+
+    fun checkCredentials(login: String, password: String): Boolean{
+        return login == preferencesState.login && password == preferencesState.password
+    }
+}`
+
+### Atividade 3.2 - Preferencias Navegação
+Nesta atividade foi configurada a navegação para a interface de Preferences
+
+Requisitos Concluídos:
+* ✔️ Adicione as entradas correspondentes para a tela de Preferences no NavHost.
+* ✔️ Adicione o objeto que representa o destino para Preferences na estrutura Screen (AppState)
+* ✔️ Adicione a função de navegação para o destino Preferences (AppState)
+
+Adicione as entradas correspondentes para a tela de Preferences no NavHost.
+`
+        composable<Screen.Login>{
+            Login_screen(
+                navigateToSettings = { appState.navigateToPreferences() },
+                navigateToList = {}
+            )
+        }
+
+        composable<Screen.Preferences> {
+            SettingsScreen(
+                navController =  appState.navController
+            )
+        }
+
+`
+
+Adicione o objeto que representa o destino para Preferences na estrutura Screen (AppState)
+`    @Serializable
+    object Preferences;`
+
+
+Adicione a função de navegação para o destino Preferences (AppState)
+`    fun navigateToPreferences() {
+        navController.navigate(Screen.Preferences)
+    }`
+
