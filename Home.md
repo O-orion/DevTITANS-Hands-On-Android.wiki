@@ -209,7 +209,7 @@ fun PreviewLoginScreen() {
 
 ```
 
-ATIVIDADE 2.2 - LoginScreen ViewModel:
+### Atividade 2.2 - LoginScreen ViewModel:
 
 Nessa atividade foi criado um viewModel para salvar os estados da LoginScreen.
 
