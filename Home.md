@@ -1,7 +1,7 @@
 # DevTITANS - EQUIPE 03
 Equipe formada para a resolucao do hands on da disciplina de Desenvolvimento de Android
 
-## Equipe
+## Equipe 😎
 * Davi da Silva Ribeiro Castro
 * Poliana Cavalcante Tomé
 * Rayron da Costa Magalhães
@@ -9,7 +9,7 @@ Equipe formada para a resolucao do hands on da disciplina de Desenvolvimento de 
 * Carlos Gabriel Raposo Melo
 * Lucas Viana
 
-## Relatório das Atividades
+## Relatório das Atividades ⚔️
 Nesta secao ficaram alocadas as informacoes das tarefas realizadas por esta equipe
 
 ### Atividade 1.1 - Donwload do Projeto: Todos os membros desta equipe tiveram exito no clone do projeto.
