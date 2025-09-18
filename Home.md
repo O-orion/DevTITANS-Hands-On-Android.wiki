@@ -21,7 +21,9 @@ Nesta secao ficaram alocadas as informacoes das tarefas realizadas por esta equi
 * Abra a versão inicial do PlainText para o desenvolvimento
 * Abra o JetCaster para Referência
 
-### Atividade 2.1 - LoginScreen composable: Nesta atividade foi criada a interface de login do projeto, como ilustrado na Figura 01 abaixo.
+### Atividade 2.1 - LoginScreen composable: 
+
+Nesta atividade foi criada a interface de login do projeto, como ilustrado na Figura 01 abaixo.
 
 <img width="272" height="607" alt="previewLogin" src="https://github.com/user-attachments/assets/6f7aeffe-a491-4eba-8e6b-ea3d3afd4c2e" />
 <img width="272" height="607" alt="Screenshot_20250914_124457" src="https://github.com/user-attachments/assets/237c820f-e5f3-4043-92a3-0c6f9ac4580b" />
@@ -207,5 +209,45 @@ fun PreviewLoginScreen() {
 
 ```
 
-ATIVIDADE 2.2 - LoginScreen composable: Nesta atividade foi criada a interface de login do projeto, como ilustrado na Figura 01 abaixo.
+ATIVIDADE 2.2 - LoginScreen ViewModel:
 
+Nessa atividade foi criado um viewModel para salvar os estados da LoginScreen.
+
+* data class que representa o estado da view e todos seus estados para as entradas de texto e botões
+* funções na viewModel que alteram os estados
+
+```c
+// Criar data class
+data class LoginViewState(
+    val login: String = "",
+    val password: String = "",
+    val checked: Boolean = false
+)
+
+```
+
+```c
+@HiltViewModel
+class LoginViewModel @Inject constructor() : ViewModel() {
+
+    var uiState by mutableStateOf(LoginViewState())
+        private set
+
+    fun onLoginChanged(newLogin: String) {
+        uiState = uiState.copy(login = newLogin)
+    }
+
+    fun onPasswordChanged(newPassword: String) {
+        uiState = uiState.copy(password = newPassword)
+    }
+
+    fun onCheckedChanged(newChecked: Boolean) {
+        uiState = uiState.copy(checked = newChecked)
+    }
+
+    fun clearFields() {
+        uiState = LoginViewState()
+    }
+}
+
+```
