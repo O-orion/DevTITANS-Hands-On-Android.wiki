@@ -260,7 +260,7 @@ Requisitos Concluídos:
  * ✔️ Esse viewModel deve salvar os valores atuais de senha e altera-los
 
 Código do ViewModelPreferences:
-```
+```c
   package com.example.plaintext.ui.viewmodel
 
   import androidx.compose.runtime.getValue
@@ -315,7 +315,7 @@ Requisitos Concluídos:
 * ✔️ Adicione a função de navegação para o destino Preferences (AppState)
 
 Adicione as entradas correspondentes para a tela de Preferences no NavHost.
-`
+```c
         composable<Screen.Login>{
             Login_screen(
                 navigateToSettings = { appState.navigateToPreferences() },
@@ -329,17 +329,17 @@ Adicione as entradas correspondentes para a tela de Preferences no NavHost.
             )
         }
 
-`
+```
 
 Adicione o objeto que representa o destino para Preferences na estrutura Screen (AppState)
-```    
+```c    
     @Serializable
     object Preferences;
 ```
 
 
 Adicione a função de navegação para o destino Preferences (AppState)
-```    
+```c    
     fun navigateToPreferences() {
         navController.navigate(Screen.Preferences)
     }
