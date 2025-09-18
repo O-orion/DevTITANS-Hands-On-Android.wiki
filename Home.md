@@ -1,4 +1,3 @@
-DevTITANS ‐ EQUIPE 03
 # DevTITANS - EQUIPE 03
 Equipe formada para a resolucao do hands on da disciplina de Desenvolvimento de Android
 
