@@ -372,7 +372,7 @@ data/repository/PasswordStore.kt
 
 Password.kt
 
-c```
+```c
 @Entity(
     tableName = "passwords"
 )
