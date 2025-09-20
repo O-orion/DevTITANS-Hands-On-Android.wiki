@@ -2,12 +2,12 @@
 Equipe formada para a resolucao do hands on da disciplina de Desenvolvimento de Android
 
 ## Equipe 😎
-* Davi da Silva Ribeiro Castro
-* Poliana Cavalcante Tomé
-* Rayron da Costa Magalhães
-* Matheus Tenazor Arce
-* Carlos Gabriel Raposo Melo
-* Lucas Viana
+* Davi da Silva Ribeiro Castro - Github 👨‍💻: davisrcastro
+* Poliana Cavalcante Tomé - Github 👨‍💻: PolianaTome
+* Rayron da Costa Magalhães - Github 👨‍💻: rayronmagalhaes
+* Matheus Tenazor Arce - Github 👨‍💻: MTarce
+* Carlos Gabriel Raposo Melo - Github 👨‍💻: rvposo
+* Lucas Viana - Github 👨‍💻: O-orion
 
 ## Relatório das Atividades ⚔️
 Nesta secao ficaram alocadas as informacoes das tarefas realizadas por esta equipe
