@@ -363,3 +363,46 @@ Foi adicionada a função checkCredentials no Button, onde faz uma comparação 
                 },
 ```
 
+### Atividade 6 - Banco de Dados das Senhas
+Essa atividade consistiu em desenvolver as tabelas e funções ao redor no banco de dados da aplicação, consistindo nos arquivos:
+data/dao/PasswordDao
+data/di/DataDiModule
+data/model.Password.kt
+data/repository/PasswordStore.kt
+
+Password.kt
+
+c```
+@Entity(
+    tableName = "passwords"
+)
+@Immutable
+data class Password(
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "id") val id: Int,
+    @ColumnInfo(name = "name") val name: String,
+    @ColumnInfo(name = "login")val login: String,
+    @ColumnInfo(name = "password")val password: String,
+    @ColumnInfo(name = "notes")val notes: String? = null
+)
+
+@Serializable
+@Parcelize
+data class PasswordInfo(
+    val id: Int,
+    val name: String,
+    val login: String,
+    val password: String,
+    val notes: String? = null,
+) : Parcelable {
+    operator fun getValue(nothing: Nothing?, property: KProperty<*>): Password =
+        Password(
+            id = id,
+            name = name,
+            login = login,
+            password = password,
+            notes = notes
+        )
+    }
+```
+
