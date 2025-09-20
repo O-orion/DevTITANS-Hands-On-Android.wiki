@@ -406,3 +406,150 @@ data class PasswordInfo(
     }
 ```
 
+PasswordStore.kt
+
+```c
+interface PasswordDBStore {
+    fun getList(): Flow<List<Password>>
+    suspend fun add(password: Password): Long
+    suspend fun update(password: Password)
+    suspend fun get(id: Int): Password?
+    suspend fun save(passwordInfo: PasswordInfo)
+    suspend fun isEmpty(): Flow<Boolean>
+}
+
+class LocalPasswordDBStore(
+    private val passwordDao : PasswordDao
+): PasswordDBStore {
+    override fun getList(): Flow<List<Password>> {
+        return passwordDao.getAll()
+    }
+
+    override suspend fun add(password: Password): Long {
+        return passwordDao.insert(password)
+    }
+
+    override suspend fun update(password: Password) {
+        return passwordDao.update(password)
+    }
+
+    override suspend fun get(id: Int): Password? {
+        return passwordDao.getById(id)
+    }
+
+    override suspend fun save(passwordInfo: PasswordInfo) {
+        passwordDao.insert(passwordInfo.toPassword())
+    }
+
+    override suspend fun isEmpty(): Flow<Boolean> {
+        return passwordDao.getAll().map { it.isEmpty() }
+    }
+}
+
+fun PasswordInfo.toPassword(): Password {
+    return Password(
+        id = this.id,
+        name = this.name,
+        login = this.login,
+        password = this.password,
+        notes = this.notes
+    )
+} 
+```
+
+PasswordDao
+
+```c
+@Dao
+abstract class PasswordDao : BaseDao<Password> {
+
+    @Query("SELECT * FROM passwords")
+    abstract fun getAll(): Flow<List<Password>>
+
+    @Query("SELECT * FROM passwords WHERE id = :id")
+    abstract suspend fun getById(id: Int): Password?
+}
+```
+
+DataDiModule
+
+```c
+@Module
+@InstallIn(SingletonComponent::class)
+object DataDiModule {
+
+    @Provides
+    @Singleton
+    fun provideDatabase(
+        @ApplicationContext appContext: Context
+    ): PlainTextDatabase {
+        return Room.databaseBuilder(
+            appContext,
+            PlainTextDatabase::class.java,
+            "plain_text_database"
+        ).build()
+    }
+
+    @Provides
+    @Singleton
+    fun providePasswordDBStore(
+        passwordDao: PasswordDao
+    ): PasswordDBStore = LocalPasswordDBStore(passwordDao)
+
+    @Provides
+    @Singleton
+    fun providePasswordDao(
+        database: PlainTextDatabase
+    ): PasswordDao{
+        return database.passwordDao()
+    }
+
+    @Provides
+	@Singleton
+	fun provideDBSimulator(): dbSimulator = dbSimulator()
+}
+```
+
+
+Adição do PasswordDBStore do ListViewModule
+```c
+@HiltViewModel
+open class ListViewModel @Inject constructor (
+    private val passwordDBStore: PasswordDBStore
+) : ViewModel() {
+    var listViewState by mutableStateOf(ListViewState(passwordList = emptyList()))
+        private set
+
+    init{
+        viewModelScope.launch {
+                //execute o metodo getList() do passwordDBStore e colete o resultado
+                passwordDBStore.getList()
+                    .collect { passwordList -> 
+                        val mappedList = passwordList.map {password ->
+                            PasswordInfo(
+                                id = password.id,
+                                name = password.name,
+                                login = password.login,
+                                password = password.password,
+                                notes = password.notes
+                            )
+                        }
+                        listViewState = listViewState.copy(
+                            passwordList = mappedList,
+                            isCollected = true
+                        )
+                    }
+            }
+        }
+
+    fun savePassword(password: PasswordInfo){
+        viewModelScope.launch {
+            passwordDBStore.save(password)
+        }
+    }
+}
+```
+
+
+
+
