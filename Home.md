@@ -345,11 +345,21 @@ Adicione a função de navegação para o destino Preferences (AppState)
     }
 ```
 ### Atividade 4 - Autenticação
-Nessa atividade foi criada uma função para verificar as credenciais do usuário que está fazendo entrada na aplicação
+Nessa atividade foi criada uma função para verificar as credenciais do usuário que está fazendo entrada na aplicação.
+Foi adicionada a função checkCredentials no Button, onde faz uma comparação com os dados no BD e os que estão sendo colocados na UI. Caso os dados não existam a aplicação exibe um Toast com a mensagem: "Login/Senha inválidos"
 
 ```c    
-    fun navigateToPreferences() {
-        navController.navigate(Screen.Preferences)
-    }
+            Button(
+                onClick = {
+                    if (viewModel.checkCredentials(uiState.login, uiState.password)) {
+                        navigateToList()
+                    } else {
+                        Toast.makeText(
+                            context,
+                            "Login/Senha inválidos",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                },
 ```
 
