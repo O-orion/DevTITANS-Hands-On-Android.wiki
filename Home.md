@@ -344,4 +344,4 @@ Adicione a função de navegação para o destino Preferences (AppState)
         navController.navigate(Screen.Preferences)
     }
 ```
-
+### Atividade 4 - Autenticação
