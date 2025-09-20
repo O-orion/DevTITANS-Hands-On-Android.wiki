@@ -345,3 +345,11 @@ Adicione a função de navegação para o destino Preferences (AppState)
     }
 ```
 ### Atividade 4 - Autenticação
+Nessa atividade foi criada uma função para verificar as credenciais do usuário que está fazendo entrada na aplicação
+
+```c    
+    fun navigateToPreferences() {
+        navController.navigate(Screen.Preferences)
+    }
+```
+
