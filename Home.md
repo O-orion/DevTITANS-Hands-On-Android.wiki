@@ -611,7 +611,7 @@ fun ListView(
 }
 ```
 
-### Atividade 7.1 - EditList Navegação 
+### ## # ### ## ### Atividade 7.1 - EditList Navegação 
 
 Nesta atividade foi configurada a navegação entre a tela List e a tela EditList, permitindo abrir o editor de senhas tanto no modo de adição quanto de edição.
 
