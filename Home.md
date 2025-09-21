@@ -547,9 +547,65 @@ open class ListViewModel @Inject constructor (
             passwordDBStore.save(password)
         }
     }
-}
+} 
 ```
 
+### Atividade 6.2 - List Navegação
 
+Nesta atividade foi configurada a navegação para a interface de List, responsável por exibir a lista de senhas cadastradas.
 
+Requisitos concluídos:
 
+- Adicionadas as entradas correspondentes para a tela List no NavHost.
+- Adicionado o objeto Screen.List na estrutura Screen.
+- Criada a função navigateToList() no AppState.
+- Implementada a tela ListView com Scaffold, TopBarComponent, FloatingActionButton (AddButton) e listagem de senhas.
+- Configurado o clique em cada item da lista para navegar até EditList.
+
+Adição no AppState:
+
+fun navigateToList() {
+    navController.navigate(Screen.List)
+}
+
+Entrada no NavHost (PlainTextApp):
+
+composable<Screen.List> {
+    val listViewModel: ListViewModel = hiltViewModel()
+    ListView(
+        viewModel = listViewModel,
+        navigateBack = { appState.navController.popBackStack() },
+        navigateToEdit = { password ->
+            appState.navController.navigate(Screen.EditList(password))
+        }
+    )
+}
+
+Implementação da tela ListView:
+
+@Composable
+fun ListView(
+    viewModel: ListViewModel = hiltViewModel(),
+    navigateBack: () -> Unit,
+    navigateToEdit: (PasswordInfo) -> Unit
+) {
+    val state = viewModel.listViewState
+
+    Scaffold(
+        topBar = {
+            TopBarComponent(
+                navigateToSettings = { /* ação para ir para settings */ },
+                navigateToSensores = { /* ação para ir para sensores */ }
+            )
+        },
+        floatingActionButton = {
+            AddButton(onClick = { /* futuramente criar senha */ })
+        }
+    ) { innerPadding ->
+        ListItemContent(
+            modifier = Modifier.padding(innerPadding),
+            listState = state,
+            navigateToEdit = navigateToEdit
+        )
+    }
+}
