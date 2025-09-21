@@ -609,3 +609,74 @@ fun ListView(
         )
     }
 }
+```
+
+### Atividade 7.1 - EditList Navegação 
+
+Nesta atividade foi configurada a navegação entre a tela List e a tela EditList, permitindo abrir o editor de senhas tanto no modo de adição quanto de edição.
+
+Requisitos concluídos:
+
+- Adicionadas as entradas correspondentes para a tela EditList no NavHost.
+- Criado o objeto Screen.EditList na estrutura Screen, agora recebendo PasswordInfo e title.
+- Implementada a função navigateToEditList(password: PasswordInfo, title: String) no AppState.
+- Configurado o botão + da tela List para chamar o EditList com o título "Adicionar nova senha".
+- Configurado o clique em um item da lista para chamar o EditList com o título "Editar senha".
+- Tela EditList ajustada para exibir dinamicamente o título conforme a origem da navegação.
+
+Screen e AppState
+
+@Serializable
+data class EditList(
+    val password: PasswordInfo,
+    val title: String // <- novo parâmetro
+) : Screen()
+
+fun navigateToEditList(password: PasswordInfo, title: String) {
+    navController.navigate(Screen.EditList(password, title))
+}
+
+PlainTextApp → entrada no NavHost
+
+composable<Screen.EditList>(
+    typeMap = mapOf(typeOf<PasswordInfo>() to parcelableType<PasswordInfo>())
+) {
+    val args = it.toRoute<Screen.EditList>()
+    EditList(
+        args,
+        navigateBack = { appState.navController.popBackStack() },
+        savePassword = { password -> Unit }
+    )
+}
+
+Tela List → FAB e item da lista
+
+// Botão +
+AddButton(
+    onClick = {
+        navigateToEdit(
+            PasswordInfo(0, "", "", "", ""),
+            "Adicionar nova senha"
+        )
+    }
+)
+
+// Item da lista
+Row(
+    modifier = Modifier
+        .clickable { navigateToEdit(password, "Editar senha") }
+) { ... }
+
+Tela EditList → exibição do título dinâmico
+
+val password = args.password
+val title = args.title
+
+Text(
+    text = title,
+    fontSize = 24.sp,
+    color = Color.Black,
+    modifier = Modifier.padding(bottom = 16.dp)
+)
+
+Durante o desenvolvimento, inicialmente também foram mockados dados no ListViewModel para testes de navegação e edição. Porém, ao realizar o merge com a branch master, essa parte foi removida pois já havia sido implementada a integração com o PasswordDBStore.
